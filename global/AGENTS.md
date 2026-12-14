@@ -1,6 +1,6 @@
 # Global instructions
 
-These apply to every run, in every project. They come from the skills repo (agentflow); change them there, never here.
+These apply to every run, in every project. They come from the skills repo (lights-out); change them there, never here.
 
 ## How the user works
 

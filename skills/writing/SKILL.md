@@ -48,7 +48,6 @@ Use one word for one thing: the left column, never a word from the right.
 
 | Say | Not |
 |---|---|
-| factory | pipeline, system, setup |
 | project | workspace, repo, app |
 | idea | ticket, issue, task, feature request |
 | significant | tier, priority, big |

@@ -1,3 +1,5 @@
+<!-- Changed from Impeccable (Copyright 2025 Paul Bakaus) and Anthropic's frontend-design (Copyright (c) 2025 Anthropic), both Apache License 2.0: rewritten and combined for lights-out. License in ./LICENSE. -->
+
 # Tells
 
 A tell is a default an agent reaches for when nothing decided otherwise. Read this when checking a plan or a render. Each tell is fine when the brief or the project's design system asks for it, or when extending a look that already uses it; anywhere else, swap it for the fix.
