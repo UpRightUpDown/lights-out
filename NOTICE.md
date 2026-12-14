@@ -6,7 +6,7 @@ The skills in this repo are rewritten from, or borrow parts of, the projects bel
 |---|---|---|
 | [tstack](https://github.com/t3dotgg/tstack) (`full-send`, `full-stop`, `council`, `sol-loop`) | `full-send`, `full-stop`, `sol-loop`, `council`, `verification` | Copyright (c) 2026 Theo Browne |
 | [Super Board](https://github.com/EricTechPro/super-board) (`super-review`, `super-qa`, `super-build`, merge gate) | `full-stop`, `sol-loop`, `council`, `verification`, `building` | Copyright (c) 2026 Eric Tech |
-| [pstack](https://github.com/michael-denyer/pstack-claude) (`interrogate`, `blast-radius`, `figure-it-out`, `architect`, `unslop`, `ketchup`, `teach`) | `sol-loop`, `council`, `verification`, `options`, `writing`, `explaining`, `wait-what` | Copyright (c) 2026 Lauren Tan |
+| [pstack](https://github.com/michael-denyer/pstack-claude) (`interrogate`, `blast-radius`, `figure-it-out`, `architect`, `unslop`, `ketchup`, `teach`) | `sol-loop`, `council`, `verification`, `options`, `writing`, `explaining`, `wait-what` | Copyright (c) 2026 Lauren Tan, Copyright (c) 2026 Michael Denyer |
 | [agent-skills](https://github.com/addyosmani/agent-skills) (rationalization tables) | `full-stop`, `sol-loop`, `council`, `verification`, `building`, `security` | Copyright (c) 2025 Addy Osmani |
 | [Matt Pocock's skills](https://github.com/mattpocock/skills) (`grilling`, `tdd`, `wait-what`, `retro`, `writing-for-agents`) | `grilling`, `building`, `wait-what`, `retro`, `writing` | Copyright (c) 2026 Matt Pocock |
 | [Ponytail](https://github.com/DietrichGebert/ponytail) (`ponytail`) | `building` | Copyright (c) 2026 DietrichGebert |

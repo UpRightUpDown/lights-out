@@ -33,7 +33,7 @@ Copy each folder in `skills/` into your agent's skills folder, and `global/AGENT
 | Codex | `~/.agents/skills/` | `~/.codex/AGENTS.md` |
 | Antigravity | `~/.gemini/config/skills/` | `~/.gemini/config/AGENTS.md` |
 
-Copy, do not link: links to skill folders break on Windows.
+Copy, do not link: links to skill folders break on Windows. Copy `LICENSE` and `NOTICE.md` into the skills folder too: they hold the copyright notices the licenses require copies to keep.
 
 ## Requirements
 

@@ -3,6 +3,8 @@ name: design
 description: 'Design for anything someone sees: pick the look before code, build to a floor, check the render. Also when the user says "polish" or "this looks generic".'
 ---
 
+<!-- Changed from Impeccable (Copyright 2025 Paul Bakaus) and Anthropic's frontend-design (Copyright (c) 2025 Anthropic), both Apache License 2.0: rewritten and combined for lights-out. License in ./LICENSE. -->
+
 # Design
 
 Make the look a choice: decide it before code, build to the floor, then look at the render and fix what it shows. This runs inside `building` and `options`. The project's design system and the user's words outrank everything here.
