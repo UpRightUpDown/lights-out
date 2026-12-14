@@ -2,7 +2,7 @@
 From anthropics/claude-code-security-review, .claude/commands/security-review.md
 (commit 0c6a49f), MIT License, Copyright (c) 2025 Anthropic. Full text in ../LICENSE.
 Taken through Super Board's pr-security-review port, which changed only the diff target
-(the PR's base branch instead of origin/HEAD). agentflow changed "use the bash tool" to
+(the PR's base branch instead of origin/HEAD). lights-out changed "use the bash tool" to
 "run shell commands" so it reads for any agent. The prompt below is otherwise verbatim.
 -->
 

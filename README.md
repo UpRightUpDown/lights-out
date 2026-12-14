@@ -1,6 +1,8 @@
-# agentflow
+# lights-out
 
-The agent skills I use every day, for Claude Code, Codex and Antigravity, mostly inside [T3 Code](https://github.com/pingdotgg/t3code). Point your agent here and ask it to set them up.
+The agent skills I use every day, for Claude Code, Codex and Antigravity, mostly inside [T3 Code](https://github.com/pingdotgg/t3code). You hand over an idea. The agent plans it, builds it, verifies it the way you would use it, has other models review it, and opens a pull request that waits for you to merge.
+
+Point your agent at this repo and ask it to set them up.
 
 ## Skills
 
@@ -38,6 +40,6 @@ Copy, do not link: links to skill folders break on Windows.
 - An authenticated [GitHub CLI](https://cli.github.com) (`gh`).
 - `sol-loop` and `council` need other providers' models. T3 Code gets them with `delegate_task`.
 
-## Credits
+## License
 
-Skills here are rewritten from MIT and Apache licensed work. See `NOTICE.md`.
+MIT, in `LICENSE`. Many skills are rewritten from other people's MIT and Apache licensed work, credited in `NOTICE.md`.
