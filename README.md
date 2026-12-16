@@ -10,8 +10,10 @@ Point your agent at this repo and ask it to set them up.
 |---|---|---|
 | `full-stop` | "full stop" | Takes a batch through its gates to a PR, then waits for you to merge it. The default. |
 | `full-send` | "full send" | The same, then merges it. |
-| `sol-loop` | "sol loop" | One GPT 6.1 Sol reviewer, with a stand-in if it is down, at most 3 rounds. The default review. |
-| `council` | "council" | Claude, GPT 6.1 Sol and Gemini Neon, for significant changes (security, data, new dependencies, architecture). Gemini never holds it up. |
+| `sol-loop` | "sol loop" | One GPT 6.1 Sol reviewer, with a stand-in if it is down, at most 5 rounds. The default review. |
+| `council` | "council", "council N" | Claude, GPT 6.1 Sol and Gemini Neon, scored out of 10, for significant changes (security, data, new dependencies, architecture). Gemini never holds it up. |
+| `catch-up` | "catch up", "catch me up" | Gets you back into an old thread: closes and cleans up work that is no longer needed, or brings it up to date and says where it stands. |
+| `modernize` | "modernize" | Rebases an old PR and decides whether it should still exist. |
 | `verification` | "verify", "show me it works" | Uses the change the way its user would, against the plan's "how we'll know it worked", and records evidence. |
 | `building` | "build", "build it" | Writes the plan and builds the chosen way test-first with the least new code, then hands over to full-stop or full-send. |
 | `options` | "options" | Offers a few distinct approaches for a significant idea, with mockups when visual; the user picks or combines. |
@@ -19,7 +21,7 @@ Point your agent at this repo and ask it to set them up.
 | `design` | "design", "polish" | Picks the look before code for anything someone sees, builds to a quality floor, and checks the render for generated-UI tells. |
 | `security` | "security" | Finds high-confidence, exploitable vulnerabilities a change adds. Runs before a council on code. |
 | `writing` | "writing", "unslop" | Plain, concrete prose with the machine-written tells cut, the words to use, and how to write for agents. |
-| `explaining` | "explain this batch", "catch me up" | The PR for a batch: what waits on you, a tour of the change, decisions, gates. |
+| `explaining` | "explain this batch", "what happened" | The PR for a batch: what waits on you, a tour of the change, decisions, gates. Also the report on work you did not watch. |
 | `wait-what` | "wait what" | Explains again, plainly, from the start. |
 | `retro` | "retro" | The monthly look back: remove, merge, and move rules into checks. |
 

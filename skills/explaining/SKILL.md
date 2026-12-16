@@ -1,6 +1,6 @@
 ---
 name: explaining
-description: 'Explaining a batch: its PR description, or catching the user up on work they did not watch ("catch me up", "what happened").'
+description: 'Explaining a batch: its PR description, or a report on work the user did not watch ("what happened"). For one old thread, "catch me up" is the catch-up skill.'
 ---
 
 # Explaining
@@ -26,9 +26,9 @@ Open one PR per batch. Its description has these parts, in this order:
 
 The reader wants the intent and the calls; the gates already checked the code.
 
-## Catching the user up
+## Reporting work the user did not watch
 
-When the user comes back to work they did not watch:
+When the user comes back to work they did not watch and asks what happened:
 
 - Open with one sentence naming what waits on them, or saying nothing does.
 - Say what happened in under 100 words, pictures first. One short line per thing they asked for: what came of it, and whether it is done, running, failed or not checked. Leave out work that changed nothing for them.
