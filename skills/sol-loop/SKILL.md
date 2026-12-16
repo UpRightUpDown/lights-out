@@ -79,7 +79,7 @@ Keep a ledger of every finding: id, outcome. After fixing, rerun the checks and 
 
 ## Pass, or a blocker for the user
 
-- **Pass:** `APPROVE` on the current diff, or a `CHANGES` whose findings are all nits after your own check, and no security finding open. Stop as soon as this holds.
+- **Pass:** `APPROVE` on the current diff (nit fixes made after it count as reviewed), or a `CHANGES` whose findings are all nits after your own check, and no security finding open. Stop as soon as this holds.
 - **Not passed after round 5:** ask the user through the question tool: each open finding with both sides in two or three lines, your recommendation first. Running out of rounds is not a pass.
 
 Put one line in the PR description: `Reviewed with sol-loop: <N> rounds, <model that reviewed>, <result>, diff <lines before review> → <lines after>.` followed by anything declined, and each finding you graded down to a nit with your reason.

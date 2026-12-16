@@ -32,7 +32,7 @@ repeat an existing one.
 
 ## Rounds
 
-Check each member's findings against the code as they arrive, but edit nothing until every member has finished the round or been recorded `none`. In later rounds, ask again only the members with a blocker or should still open, or every member if a fix changed behavior. Never add tests or helpers only to clear nits or raise a score.
+Check each member's findings against the code as they arrive, but edit nothing until every member has finished the round or been recorded `none`. In later rounds, ask again only the members with a blocker or should still open, or every member if a fix changed behavior. Never add tests or helpers only to clear nits or raise a score. Under "council N", a score below N counts as an open finding: in the next round, ask that member what keeps it below N, and fix what is real. If only nits are left, ask the user.
 
 ## Pass
 

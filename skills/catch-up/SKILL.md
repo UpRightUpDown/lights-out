@@ -7,7 +7,7 @@ description: 'Catching up on an old thread: drop it if the work is no longer nee
 
 Get the user back into an old thread with as little thinking as possible, or clear it away if its work is no longer needed. The user may send this many times in one thread, and to many threads in a row. Most of the time they do not read what you do: either the thread disappears, or it comes back with a summary they can read in 15 seconds.
 
-A "catch up" lets you close this thread's own PRs and the issues it opened, rebase its branch with `--force-with-lease`, stop what this thread started, and settle the thread. It never lets you merge, and never lets you close a PR or issue this thread did not open.
+A "catch up" lets you close this thread's own PRs and the issues it opened, rebase its branch with `--force-with-lease`, stop what this thread started, and settle the thread. For this thread's own PRs, that overrides `full-stop`'s rule against closing a PR. It never lets you merge, and never lets you close a PR or issue the thread's messages do not show it opening.
 
 ## 1. Is the work still needed?
 
@@ -28,9 +28,9 @@ Choose **drop** only when the evidence is clear. Choose **continue** when the wo
 
 ## 2b. Continue: bring it up to date, then summarize
 
-1. **Bring it up to date.** Follow the `modernize` skill. A catch-up already allows its rebase and push, so do not stop to ask for them. If the goal still holds but the code no longer fits, do not push: put the smallest rewrite that would work in the summary. With no PR yet, rebase a clean local branch onto the latest default branch and leave uncommitted edits alone.
+1. **Bring it up to date.** Follow the `modernize` skill. A catch-up already allows its rebase and push, so do not stop to ask for them. Its report goes into the summary below rather than beside it. If the goal still holds but the code no longer fits, do not push: put the smallest rewrite that would work in the summary. With no PR yet, rebase a clean local branch onto the latest default branch and leave uncommitted edits alone.
 2. **Summarize.** Leave the thread unsettled. Write it so the user can read it in 15 seconds, with no commit logs and no account of the diff:
    - **What this is:** one sentence on the problem and why it still matters.
-   - **Where it's at:** the PR or issue link, what is built, whether it rebased cleanly, and the checks and review state on GitHub now.
+   - **Where it's at:** the PR or issue link, what is built, whether the rebase needed conflicts resolved, and the checks and review state on GitHub now (say if the checks are rerunning after your push).
    - **What's left:** one to three bullets of real blockers or remaining work.
-   - **Next step:** one action or one decision, your recommendation first. If it is a decision only the user can make, ask it through the question tool.
+   - **Next step:** one action or one decision, your recommendation first. Merging is an action, so just name it. A choice between options that only the user can make goes through the question tool.
