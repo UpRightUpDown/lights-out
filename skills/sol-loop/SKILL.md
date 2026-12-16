@@ -1,6 +1,6 @@
 ---
 name: sol-loop
-description: 'Review gate for a change that is not significant: one GPT 6.1 Sol reviewer, read-only, at most 3 rounds.'
+description: 'Review gate for a change that is not significant: one GPT 6.1 Sol reviewer, read-only, at most 5 rounds.'
 ---
 
 # sol-loop
@@ -65,21 +65,21 @@ Builder's notes: <your summary of the change>
 
 ## Answering findings
 
-Check every finding and its severity yourself.
+Check every finding and its severity yourself. Another path, a rare case, a small cost, or a request for a test that names no realistic regression is a nit, whatever its label.
 
 - **Agree:** fix the cause, the way the code would have been written had the problem been known from the start. Prefer deleting or narrowing code over adding a lock, cache, helper or option.
 - **Disagree:** say why, with evidence: `file:line`, a test, output.
 - **Nit or out of scope:** decline in one line and list it as a follow-up. Never add a test for a nit.
 
-Keep a ledger of every finding: id, outcome. After fixing, rerun the checks and the verification checks the fix touches.
+Keep a ledger of every finding: id, outcome. After fixing, rerun the checks and the verification checks the fix touches, and `git diff --shortstat <base>`. If review fixes have made the change meaningfully bigger, stop and ask the user before doing more.
 
 ## Later rounds
 
-3 rounds at most. Start another only if a blocker or should is open, or a fix changed behaviour, including what a skill or `AGENTS.md` tells agents to do. Declined nits, and nit fixes to comments, docs or formatting, need no new round. Send a fresh reviewer the same brief plus the ledger and what changed, and ask it to look only at open ids and changed code.
+5 rounds at most. Start another only if a blocker or should is open, or a fix changed behavior, including what a skill or `AGENTS.md` tells agents to do. Declined nits, nit fixes to comments, docs or formatting, and deleting or trimming low-value tests need no new round. Send a fresh reviewer the same brief plus the ledger and what changed, and ask it to look only at open ids and changed code.
 
 ## Pass, or a blocker for the user
 
-- **Pass:** `APPROVE` on the current diff, or a `CHANGES` whose findings are all nits after your own check, and no security finding open. Stop as soon as this holds.
-- **Not passed after round 3:** ask the user through the question tool: each open finding with both sides in two or three lines, your recommendation first. Running out of rounds is not a pass.
+- **Pass:** `APPROVE` on the current diff (nit fixes made after it count as reviewed), or a `CHANGES` whose findings are all nits after your own check, and no security finding open. Stop as soon as this holds.
+- **Not passed after round 5:** ask the user through the question tool: each open finding with both sides in two or three lines, your recommendation first. Running out of rounds is not a pass.
 
-Put one line in the PR description: `Reviewed with sol-loop: <N> rounds, <model that reviewed>, <result>.` followed by anything declined, and each finding you graded down to a nit with your reason.
+Put one line in the PR description: `Reviewed with sol-loop: <N> rounds, <model that reviewed>, <result>, diff <lines before review> → <lines after>.` followed by anything declined, and each finding you graded down to a nit with your reason.
