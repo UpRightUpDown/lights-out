@@ -29,7 +29,7 @@ You may not delete data, touch production, change things outside the repo, close
 4. **Review.** Follow the `sol-loop` skill, or the `council` skill if the batch is significant, unless it is **light**: it only deletes files that nothing references, or only changes docs or code comments. Instructions agents follow, such as skills and `AGENTS.md`, are not light. For a light batch, record a decision saying why it is light, with the evidence: the search showing nothing references the deleted files, and the checks passing. When unsure, it is not light.
 5. **PR.** Rebase onto the latest default branch, then open one PR for the whole batch, written with the `explaining` skill. It carries the decision log, the review result and the verification table.
 6. **Watch.** In T3, call `watch_pull_request` and end your turn; T3 wakes you when checks finish, someone reviews or comments, or the branch conflicts. Elsewhere, use the harness's way to wait on the PR. Never end your turn with checks or bots pending and nothing to wake you. Judge checks on the PR's latest commit. A finding stays open across pushes until it is fixed, answered, or no longer applies to the latest commit. Fix real findings and failing checks. After any fix, rerun the checks, and rerun verification for any behavior it touched. A fix that changes behavior goes back to review if rounds remain; otherwise it is a blocker for the user. If fixes start making the PR meaningfully bigger, stop and ask the user.
-7. **Merge gate.** T3 wakes you when the branch conflicts, not when it falls behind, so `git fetch` first and rebase if the default branch moved. A rebase keeps the review when `git range-diff` shows the PR's own changes unchanged. Rerun the verification checks that what landed on the default branch could affect. On the PR's latest commit, all of these hold:
+7. **Merge gate.** T3 wakes you when the branch conflicts, not when it falls behind, so `git fetch` first and rebase if the default branch moved. A rebase keeps the review when `git range-diff` against the reviewed head shows the PR's own lines unchanged (only context moved). Rerun the verification checks that what landed on the default branch could affect. On the PR's latest commit, all of these hold:
    - the PR is not a draft and its title has no `WIP:`;
    - required checks are green;
    - review passed on this diff, or the batch is light and its decision log says why;
@@ -44,8 +44,8 @@ You may not delete data, touch production, change things outside the repo, close
 
 If the PR is open and the user pushes back in any way (disagrees, asks for a change, questions the diff), mark it work in progress before you look into it or edit anything:
 
-1. Turn it back into a draft (`gh pr ready --undo`) and start its title with `WIP: `.
-2. Check auto-merge is off. If the PR is already merged or closed, stop and tell the user.
+1. If the PR is already merged or closed, stop and tell the user.
+2. Turn it back into a draft (`gh pr ready --undo`), start its title with `WIP: `, and check auto-merge is off.
 3. Keep it a draft while you work, and when you hand it back unresolved. Once it is resolved (pushed, or settled with no change), rerun the gates any change touches, take `WIP: ` off the title, mark it ready (`gh pr ready`), and carry on from step 6.
 
 ## Asking the user
