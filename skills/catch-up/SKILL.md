@@ -5,7 +5,7 @@ description: 'Catching up on an old thread: drop it if the work is no longer nee
 
 # Catch Up
 
-Get the user back into an old thread with as little thinking as possible, or clear it away if its work is no longer needed. The user may send this many times in one thread, and to many threads in a row. Most of the time they do not read what you do: either the thread disappears, or it comes back with a summary they can read in 15 seconds.
+Get the user back into an old thread with minimal cognitive load, or clear it away if its work is no longer needed. The user may send this many times in one thread, and to many threads in a row. Most of the time they do not read what you do: either the thread disappears, or it comes back with a summary they can read in 15 seconds.
 
 A "catch up" lets you close this thread's own PRs and the issues it opened, rebase its branch with `--force-with-lease`, stop what this thread started, and settle the thread. For this thread's own PRs, that overrides `full-stop`'s rule against closing a PR. It never lets you merge, and never lets you close a PR or issue the thread's messages do not show it opening.
 
