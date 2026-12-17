@@ -26,11 +26,15 @@ Choose **drop** only when the evidence is clear. Choose **continue** when the wo
 2. **Clean up.** Stop what this thread started (dev servers, watchers, tunnels, previews, temporary databases and branches) only by the handle recorded when it started: task id, a PID whose command line you checked, a database or branch name. Never by port, process name or pattern. Leave shared data, anything you cannot match to a handle, and the user's uncommitted files alone, and list them. In T3, call `unwatch_pull_request` if this thread watches a PR.
 3. **Settle.** If every close and cleanup worked, write a short receipt in the thread, then make your last tool call `t3_thread_organize` with `settle` (in T3). If anything failed, say what, and leave the thread unsettled.
 
-## 2b. Continue: bring it up to date, then summarize
+## 2b. Continue: modernize and ELI5
 
-1. **Bring it up to date.** Follow the `modernize` skill. A catch-up already allows its rebase and push, so do not stop to ask for them. Its report goes into the summary below rather than beside it. If it chooses Close, take the drop path instead. If you pushed, watch the PR (`watch_pull_request` in T3) until its checks finish, then call `unwatch_pull_request` before you summarize, so the thread returns to the user's inbox. If the goal still holds but the code no longer fits, do not push: put the smallest rewrite that would work in the summary. With no PR yet, rebase a clean local branch onto the latest default branch and leave uncommitted edits alone.
-2. **Summarize.** Leave the thread unsettled. Write it so the user can read it in 15 seconds, with no commit logs and no account of the diff:
+1. **Modernize:** follow the `modernize` skill, which holds the exact steps. A catch-up already allows its rebase and push, so do not stop to ask for them.
+   - Check what changed on the default branch since the branch split off for conceptual conflicts (changed APIs, invariants, or deleted or moved paths). A clean rebase does not prove the implementation still fits.
+   - If the goal still holds but the implementation no longer fits, stop before pushing and note the smallest credible rewrite in the ELI5. If the work turns out to be obsolete, take the drop path instead.
+   - Otherwise rebase, recheck and push exactly as `modernize` sets out: it turns auto-merge off first, verifies intent with `git range-diff`, reruns the checks, review and verification that the rebase could affect, and pushes with `--force-with-lease` against the head from before the rebase. Then watch the PR (`watch_pull_request` in T3) until its checks finish, and call `unwatch_pull_request` before the ELI5, so the thread returns to the user's inbox.
+   - With no PR yet, rebase a clean local branch onto the latest default branch and leave uncommitted edits alone.
+2. **ELI5:** Leave the thread unsettled and summarize in plain English so the user can scan it in 15 seconds (no commit logs or diff play-by-play). Modernize's report goes into the ELI5, not beside it.
    - **What this is:** one sentence on the problem and why it still matters.
-   - **Where it's at:** the PR or issue link, what is built, whether the rebase needed conflicts resolved, and the checks and review state now (the review may be in the PR description).
-   - **What's left:** one to three bullets of real blockers or remaining work.
-   - **Next step:** one action or one decision, your recommendation first. Merging is an action, so just name it. A choice between options that only the user can make goes through the question tool.
+   - **Where it's at:** PR or issue link, what's built, rebase or rework status, and live CI and review state (the review may be in the PR description).
+   - **What's left:** 1–3 bullets on actual blockers or remaining work.
+   - **Next step:** one concrete action or single decision, recommendation first. Merging is an action, so just name it. A decision only the user can make goes through the question tool.
